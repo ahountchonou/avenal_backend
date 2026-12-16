@@ -22,8 +22,20 @@ uvicorn app.main:app --reload
 ```
 
 - API : http://localhost:8000
+- Santé du service : http://localhost:8000/api/v1/health (renvoie `{"status": "ok"}`)
 - Documentation Swagger : http://localhost:8000/docs
 - Documentation ReDoc : http://localhost:8000/redoc
+
+## Configuration
+
+La configuration est lue depuis les variables d'environnement ou le fichier `.env` (via `pydantic-settings`).
+
+| Variable | Défaut | Description |
+|---|---|---|
+| `PROJECT_NAME` | `Avenal Backend` | Nom affiché dans la documentation |
+| `DEBUG` | `false` | Mode debug de FastAPI |
+| `API_V1_PREFIX` | `/api/v1` | Préfixe des routes de l'API v1 |
+| `CORS_ORIGINS` | `["http://localhost:3000"]` | Origines autorisées (liste JSON) |
 
 ## Tests
 
